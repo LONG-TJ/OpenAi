@@ -8,11 +8,11 @@ class OpenAi
 {
     private array  $headers;
     private array  $contentTypes;
-    private int    $timeout = 0;
+    private int    $timeout  = 0;
     private object $stream_method;
-    private string $baseUrl = "";
-    private string $proxy     = "";
-    private array  $curlInfo  = [];
+    private string $baseUrl  = "";
+    private string $proxy    = "";
+    private array  $curlInfo = [];
 
     public function __construct($OPENAI_API_KEY)
     {
@@ -27,10 +27,6 @@ class OpenAi
         ];
     }
 
-    /**
-     * @return array
-     * Remove this method from your code before deploying
-     */
     public function getCURLInfo()
     {
         return $this->curlInfo;
@@ -40,9 +36,8 @@ class OpenAi
      * @param        $opts
      * @param  null  $stream
      * @return bool|string
-     * @throws Exception
      */
-    public function chat($opts, $stream = null)
+    public function chatCompletions($opts, $stream = null)
     {
         if ($stream != null && array_key_exists('stream', $opts)) {
             if (!$opts['stream']) {
@@ -54,17 +49,47 @@ class OpenAi
             $this->stream_method = $stream;
         }
 
-        $opts['model'] = $opts['model'];
-        $url = Url::chatUrl();
+        $url = Url::chatCompletionsUrl();
         $this->baseUrl($url);
 
         return $this->sendRequest($url, 'POST', $opts);
     }
 
     /**
-     * @param  string  $baseUrl
-     * @return void
+     * @param        $opts
+     * @return bool|string
      */
+    public function contextCreate($opts)
+    {
+        $url = Url::contextCreateUrl();
+        $this->baseUrl($url);
+
+        return $this->sendRequest($url, 'POST', $opts);
+    }
+
+    /**
+     * @param        $opts
+     * @param  null  $stream
+     * @return bool|string
+     */
+    public function contextChatCompletions($opts, $stream = null)
+    {
+        if ($stream != null && array_key_exists('stream', $opts)) {
+            if (!$opts['stream']) {
+                throw new Exception(
+                    'Please provide a stream function.'
+                );
+            }
+
+            $this->stream_method = $stream;
+        }
+
+        $url = Url::contextChatCompletionsUrl();
+        $this->baseUrl($url);
+
+        return $this->sendRequest($url, 'POST', $opts);
+    }
+
     public function setBaseURL(string $baseUrl)
     {
         if ($baseUrl) {
@@ -72,12 +97,6 @@ class OpenAi
         }
     }
 
-    /**
-     * @param  string  $url
-     * @param  string  $method
-     * @param  array   $opts
-     * @return bool|string
-     */
     private function sendRequest(string $url, string $method, array $opts = [])
     {
         $post_fields = json_encode($opts);
@@ -136,18 +155,11 @@ class OpenAi
         return $response;
     }
 
-    /*
-     * @param  string  $token
-     * @param  int  $timeout
-     */
     public function setTimeout(int $timeout)
     {
         $this->timeout = $timeout;
     }
 
-    /**
-     * @param  string  $proxy
-     */
     public function setProxy(string $proxy)
     {
         if ($proxy && strpos($proxy, '://') === false) {
@@ -157,9 +169,6 @@ class OpenAi
         $this->proxy = $proxy;
     }
 
-    /**
-     * @param  string  $url
-     */
     private function baseUrl(string &$url)
     {
         if ($this->baseUrl) {
