@@ -1,6 +1,6 @@
 <?php
 
-namespace Ltj\OpenAi;
+namespace ltj\openai;
 
 class Url
 {

@@ -4,7 +4,7 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Ltj\\Openai\\": "src/"
+            "ltj\\openai\\": "src/"
         }
     },
     "authors": [
