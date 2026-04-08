@@ -1,0 +1,18 @@
+{
+    "name": "ltj/openai",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Ltj\\Openai\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "LONG-TJ",
+            "email": "2280385683@qq.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}
